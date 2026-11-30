@@ -34,4 +34,4 @@ jobs:
         run: npm test
 
       - name: deploy
-        run: utils/deploy.js
+        run: node utils/deploy.mjs
