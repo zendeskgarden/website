@@ -26,7 +26,7 @@ jobs:
           ref: ${{ github.event.inputs.branch }}
           submodules: true
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           # `netlifyDeploy` from @zendeskgarden/scripts runs netlify-cli@15.11.0,
           # which crashes on Node 26. Return to `.nvmrc` once scripts supports Node 26.
