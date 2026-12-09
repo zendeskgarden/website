@@ -12,9 +12,9 @@ import { XL, Paragraph } from '@zendeskgarden/react-typography';
 import { getColor } from '@zendeskgarden/react-theming';
 import styled from 'styled-components';
 
-const StyledPaneContent = styled(Pane.Content)<{ isSecondary?: boolean }>`
+const StyledPaneContent = styled(Pane.Content)<{ $isSecondary?: boolean }>`
   background-color: ${p =>
-    p.isSecondary && getColor({ variable: 'background.subtle', theme: p.theme })};
+    p.$isSecondary && getColor({ variable: 'background.subtle', theme: p.theme })};
   padding: ${p => p.theme.space.base * 6}px;
   height: 240px;
 `;
@@ -46,7 +46,7 @@ const Example = () => {
             }}
           >
             <Pane>
-              <StyledPaneContent isSecondary>
+              <StyledPaneContent $isSecondary>
                 <XL>Pane 1</XL>
                 <StyledParagraph>
                   Turnip greens yarrow ricebean rutabaga endive cauliflower sea lettuce kohlrabi

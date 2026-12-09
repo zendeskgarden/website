@@ -24,7 +24,7 @@ import {
   StyledEmphasis
 } from './Typography';
 
-export const COMPONENTS = {
+const ELEMENTS = {
   h2: StyledH2,
   h3: StyledH3,
   h4: StyledH4,
@@ -46,7 +46,28 @@ export const COMPONENTS = {
   tr: TR,
   td: TD,
   th: TH
-} as any;
+} as Record<string, React.ElementType>;
+
+/**
+ * react-markdown passes a `node` prop to every component, and MDX tables pass `align` to cells.
+ * styled-components 6 forwards both to the DOM, so drop them before they get there.
+ */
+const omitProps = (Component: React.ElementType, omitted: string[]) => {
+  const Wrapper = (props: Record<string, unknown>) => (
+    <Component
+      {...Object.fromEntries(Object.entries(props).filter(([name]) => !omitted.includes(name)))}
+    />
+  );
+
+  return Wrapper;
+};
+
+export const COMPONENTS: any = Object.fromEntries(
+  Object.entries(ELEMENTS).map(([name, Component]) => [
+    name,
+    omitProps(Component, name === 'td' || name === 'th' ? ['node', 'align'] : ['node'])
+  ])
+);
 
 export const Markdown: React.FC<Options> = ({ children }) => (
   <MD components={COMPONENTS}>{children}</MD>

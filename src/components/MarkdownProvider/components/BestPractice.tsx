@@ -54,8 +54,8 @@ const StyledImgContainer = styled.div`
 type Type = 'success' | 'warning' | 'danger';
 
 interface IStyledCaptionProps {
-  type: Type;
-  tag?: 'figcaption' | 'strong';
+  $type: Type;
+  $tag?: 'figcaption' | 'strong';
 }
 
 const getVariable = (type: Type, isBorder?: boolean) => {
@@ -81,11 +81,11 @@ const getVariable = (type: Type, isBorder?: boolean) => {
 };
 
 const StyledCaption = styled((p: IWellProps) => <Well {...p} />).attrs<IStyledCaptionProps>(p => ({
-  forwardedAs: p.tag
+  forwardedAs: p.$tag
 }))<IStyledCaptionProps>`
   border: none;
   border-top: ${p =>
-    `${p.theme.borders.md} ${getColor({ theme: p.theme, variable: getVariable(p.type, true /* isBorder */) })}`};
+    `${p.theme.borders.md} ${getColor({ theme: p.theme, variable: getVariable(p.$type, true /* isBorder */) })}`};
   border-radius: 0;
   background-color: ${p => getColor({ theme: p.theme, variable: 'background.subtle' })};
   padding-bottom: ${p => p.theme.space.base * 7}px;
@@ -110,12 +110,12 @@ const StyledCaption = styled((p: IWellProps) => <Well {...p} />).attrs<IStyledCa
 `;
 
 const StyledTitle = styled((p: ITitleProps) => <Well.Title {...p} />).attrs<IStyledCaptionProps>(
-  p => ({ forwardedAs: p.tag })
+  p => ({ forwardedAs: p.$tag })
 )<IStyledCaptionProps>`
   display: flex;
   align-items: center;
   margin-left: -${p => math(`${p.theme.iconSizes.md} + ${p.theme.space.xs}`)};
-  color: ${p => getColor({ theme: p.theme, variable: getVariable(p.type) })};
+  color: ${p => getColor({ theme: p.theme, variable: getVariable(p.$type) })};
 
   & + p,
   & + ul {
@@ -127,8 +127,8 @@ const StyledTitle = styled((p: ITitleProps) => <Well.Title {...p} />).attrs<ISty
   }
 `;
 
-const StyledIcon = styled(StyledBaseIcon)<Pick<IStyledCaptionProps, 'type'>>`
-  color: ${p => getColor({ theme: p.theme, variable: getVariable(p.type) })};
+const StyledIcon = styled(StyledBaseIcon)<Pick<IStyledCaptionProps, '$type'>>`
+  color: ${p => getColor({ theme: p.theme, variable: getVariable(p.$type) })};
 `;
 
 interface ICaptionProps extends PropsWithChildren {
@@ -139,9 +139,9 @@ interface ICaptionProps extends PropsWithChildren {
 }
 
 const Caption: React.FC<ICaptionProps> = props => (
-  <StyledCaption tag={props.imageSource ? 'figcaption' : undefined} type={props.type}>
-    <StyledTitle tag="strong" type={props.type}>
-      <StyledIcon type={props.type}>{props.icon}</StyledIcon>
+  <StyledCaption $tag={props.imageSource ? 'figcaption' : undefined} $type={props.type}>
+    <StyledTitle $tag="strong" $type={props.type}>
+      <StyledIcon $type={props.type}>{props.icon}</StyledIcon>
       {props.title}
     </StyledTitle>
     {props.children}
