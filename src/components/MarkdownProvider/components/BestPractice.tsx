@@ -9,7 +9,7 @@ import React, { PropsWithChildren, ReactNode } from 'react';
 import styled from 'styled-components';
 import { math } from 'polished';
 import { GatsbyImage, IGatsbyImageData } from 'gatsby-plugin-image';
-import { Well } from '@zendeskgarden/react-notifications';
+import { ITitleProps, IWellProps, Well } from '@zendeskgarden/react-notifications';
 import { Grid } from '@zendeskgarden/react-grid';
 import { getColor, mediaQuery, StyledBaseIcon } from '@zendeskgarden/react-theming';
 import { ReactComponent as XStrokeIcon } from '@zendeskgarden/svg-icons/src/16/x-stroke.svg';
@@ -51,11 +51,14 @@ const StyledImgContainer = styled.div`
   text-align: center;
 `;
 
+type Type = 'success' | 'warning' | 'danger';
+
 interface IStyledCaptionProps {
-  type: 'success' | 'warning' | 'danger';
+  type: Type;
+  tag?: 'figcaption' | 'strong';
 }
 
-const getVariable = (type: IStyledCaptionProps['type'], isBorder?: boolean) => {
+const getVariable = (type: Type, isBorder?: boolean) => {
   let retVal;
 
   if (isBorder) {
@@ -77,7 +80,7 @@ const getVariable = (type: IStyledCaptionProps['type'], isBorder?: boolean) => {
   return retVal;
 };
 
-const StyledCaption = styled(p => <Well {...p} />).attrs<IStyledCaptionProps>(p => ({
+const StyledCaption = styled((p: IWellProps) => <Well {...p} />).attrs<IStyledCaptionProps>(p => ({
   forwardedAs: p.tag
 }))<IStyledCaptionProps>`
   border: none;
@@ -106,7 +109,9 @@ const StyledCaption = styled(p => <Well {...p} />).attrs<IStyledCaptionProps>(p 
   }
 `;
 
-const StyledTitle = styled(p => <Well.Title {...p} />).attrs(p => ({ forwardedAs: p.tag }))`
+const StyledTitle = styled((p: ITitleProps) => <Well.Title {...p} />).attrs<IStyledCaptionProps>(
+  p => ({ forwardedAs: p.tag })
+)<IStyledCaptionProps>`
   display: flex;
   align-items: center;
   margin-left: -${p => math(`${p.theme.iconSizes.md} + ${p.theme.space.xs}`)};
@@ -122,11 +127,12 @@ const StyledTitle = styled(p => <Well.Title {...p} />).attrs(p => ({ forwardedAs
   }
 `;
 
-const StyledIcon = styled(StyledBaseIcon)`
+const StyledIcon = styled(StyledBaseIcon)<Pick<IStyledCaptionProps, 'type'>>`
   color: ${p => getColor({ theme: p.theme, variable: getVariable(p.type) })};
 `;
 
-interface ICaptionProps extends PropsWithChildren, IStyledCaptionProps {
+interface ICaptionProps extends PropsWithChildren {
+  type: Type;
   title: string;
   icon: ReactNode;
   imageSource?: string | IGatsbyImageData;

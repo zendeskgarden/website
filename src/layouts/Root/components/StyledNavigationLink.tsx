@@ -6,7 +6,7 @@
  */
 
 import React, { ReactNode } from 'react';
-import styled, { css, DefaultTheme, ThemeProps } from 'styled-components';
+import styled, { css, DefaultTheme } from 'styled-components';
 import { Link as GatsbyLink } from 'gatsby';
 import { OutboundLink } from 'gatsby-plugin-google-gtag';
 import { focusStyles, getColor, StyledBaseIcon } from '@zendeskgarden/react-theming';
@@ -16,12 +16,13 @@ interface ILink {
   children: ReactNode;
   to: string;
   activeClassName?: string;
+  partiallyActive?: boolean;
 }
 
 /*
  * Copy Garden `Anchor` styling
  */
-const colorStyles = ({ theme }: ThemeProps<DefaultTheme>) => {
+const colorStyles = ({ theme }: { theme: DefaultTheme }) => {
   const options = { theme, variable: 'foreground.primary' };
   const color = getColor(options);
   const hoverColor = getColor({ ...options, dark: { offset: -100 }, light: { offset: 100 } });
