@@ -6,10 +6,12 @@
  */
 
 import styled from 'styled-components';
-import { CodeBlock } from '@zendeskgarden/react-typography';
+import { CodeBlock, ICodeBlockProps } from '@zendeskgarden/react-typography';
 
 export const StyledCodeBlock = styled(CodeBlock).attrs(p => ({
-  language: p.className ? p.className.replace(/language-/u, '') : undefined,
+  language: p.className
+    ? (p.className.replace(/language-/u, '') as ICodeBlockProps['language'])
+    : undefined,
   isLight: p.theme.colors.base === 'light',
   containerProps: {
     style: { margin: `${p.theme.space.md} 0` }

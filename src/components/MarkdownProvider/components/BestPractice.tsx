@@ -9,7 +9,7 @@ import React, { PropsWithChildren, ReactNode } from 'react';
 import styled from 'styled-components';
 import { math } from 'polished';
 import { GatsbyImage, IGatsbyImageData } from 'gatsby-plugin-image';
-import { Well } from '@zendeskgarden/react-notifications';
+import { ITitleProps, IWellProps, Well } from '@zendeskgarden/react-notifications';
 import { Grid } from '@zendeskgarden/react-grid';
 import { getColor, mediaQuery, StyledBaseIcon } from '@zendeskgarden/react-theming';
 import { ReactComponent as XStrokeIcon } from '@zendeskgarden/svg-icons/src/16/x-stroke.svg';
@@ -51,11 +51,14 @@ const StyledImgContainer = styled.div`
   text-align: center;
 `;
 
+type Type = 'success' | 'warning' | 'danger';
+
 interface IStyledCaptionProps {
-  type: 'success' | 'warning' | 'danger';
+  $type: Type;
+  $tag?: 'figcaption' | 'strong';
 }
 
-const getVariable = (type: IStyledCaptionProps['type'], isBorder?: boolean) => {
+const getVariable = (type: Type, isBorder?: boolean) => {
   let retVal;
 
   if (isBorder) {
@@ -77,12 +80,12 @@ const getVariable = (type: IStyledCaptionProps['type'], isBorder?: boolean) => {
   return retVal;
 };
 
-const StyledCaption = styled(p => <Well {...p} />).attrs<IStyledCaptionProps>(p => ({
-  forwardedAs: p.tag
+const StyledCaption = styled((p: IWellProps) => <Well {...p} />).attrs<IStyledCaptionProps>(p => ({
+  forwardedAs: p.$tag
 }))<IStyledCaptionProps>`
   border: none;
   border-top: ${p =>
-    `${p.theme.borders.md} ${getColor({ theme: p.theme, variable: getVariable(p.type, true /* isBorder */) })}`};
+    `${p.theme.borders.md} ${getColor({ theme: p.theme, variable: getVariable(p.$type, true /* isBorder */) })}`};
   border-radius: 0;
   background-color: ${p => getColor({ theme: p.theme, variable: 'background.subtle' })};
   padding-bottom: ${p => p.theme.space.base * 7}px;
@@ -106,11 +109,13 @@ const StyledCaption = styled(p => <Well {...p} />).attrs<IStyledCaptionProps>(p 
   }
 `;
 
-const StyledTitle = styled(p => <Well.Title {...p} />).attrs(p => ({ forwardedAs: p.tag }))`
+const StyledTitle = styled((p: ITitleProps) => <Well.Title {...p} />).attrs<IStyledCaptionProps>(
+  p => ({ forwardedAs: p.$tag })
+)<IStyledCaptionProps>`
   display: flex;
   align-items: center;
   margin-left: -${p => math(`${p.theme.iconSizes.md} + ${p.theme.space.xs}`)};
-  color: ${p => getColor({ theme: p.theme, variable: getVariable(p.type) })};
+  color: ${p => getColor({ theme: p.theme, variable: getVariable(p.$type) })};
 
   & + p,
   & + ul {
@@ -122,20 +127,21 @@ const StyledTitle = styled(p => <Well.Title {...p} />).attrs(p => ({ forwardedAs
   }
 `;
 
-const StyledIcon = styled(StyledBaseIcon)`
-  color: ${p => getColor({ theme: p.theme, variable: getVariable(p.type) })};
+const StyledIcon = styled(StyledBaseIcon)<Pick<IStyledCaptionProps, '$type'>>`
+  color: ${p => getColor({ theme: p.theme, variable: getVariable(p.$type) })};
 `;
 
-interface ICaptionProps extends PropsWithChildren, IStyledCaptionProps {
+interface ICaptionProps extends PropsWithChildren {
+  type: Type;
   title: string;
   icon: ReactNode;
   imageSource?: string | IGatsbyImageData;
 }
 
 const Caption: React.FC<ICaptionProps> = props => (
-  <StyledCaption tag={props.imageSource ? 'figcaption' : undefined} type={props.type}>
-    <StyledTitle tag="strong" type={props.type}>
-      <StyledIcon type={props.type}>{props.icon}</StyledIcon>
+  <StyledCaption $tag={props.imageSource ? 'figcaption' : undefined} $type={props.type}>
+    <StyledTitle $tag="strong" $type={props.type}>
+      <StyledIcon $type={props.type}>{props.icon}</StyledIcon>
       {props.title}
     </StyledTitle>
     {props.children}

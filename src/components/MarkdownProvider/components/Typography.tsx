@@ -5,7 +5,7 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import styled, { css, ThemeProps } from 'styled-components';
+import styled, { css, DefaultTheme } from 'styled-components';
 import { getColor, getLineHeight } from '@zendeskgarden/react-theming';
 import {
   XXXL,
@@ -19,7 +19,7 @@ import {
 } from '@zendeskgarden/react-typography';
 import { StyledAnchor } from './Anchor';
 
-const headerStyles = (p: ThemeProps<any>) => {
+const headerStyles = (p: { theme: DefaultTheme }) => {
   return css`
     margin-bottom: ${p.theme.space.sm};
     color: ${getColor({ theme: p.theme, variable: 'foreground.default' })};

@@ -6,7 +6,7 @@
  */
 
 import React, { useState, HTMLAttributes, useRef, useEffect, ChangeEventHandler } from 'react';
-import styled, { css, DefaultTheme, ThemeProps, useTheme } from 'styled-components';
+import styled, { css, DefaultTheme, useTheme } from 'styled-components';
 import { ColorScheme, getColor, mediaQuery, useColorScheme } from '@zendeskgarden/react-theming';
 import { IconButton } from '@zendeskgarden/react-buttons';
 import { IMenuProps, Item, ItemGroup, Menu } from '@zendeskgarden/react-dropdowns';
@@ -51,9 +51,9 @@ const StyledDesktopNavLink = styled(StyledNavigationLink).attrs({ partiallyActiv
 `;
 
 const StyledHeader = styled.header.attrs({ role: 'banner' })<
-  ThemeProps<DefaultTheme> & { isNavigationVisible: boolean }
+  { theme: DefaultTheme } & { $isNavigationVisible: boolean }
 >`
-  position: ${p => p.isNavigationVisible && 'absolute'};
+  position: ${p => p.$isNavigationVisible && 'absolute'};
   z-index: 4;
   box-shadow: ${p => headerBoxShadow(p.theme)};
   background-color: ${p => getColor({ theme: p.theme, variable: 'background.raised' })};
@@ -300,7 +300,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <StyledHeader isNavigationVisible={isNavigationVisible}>
+      <StyledHeader $isNavigationVisible={isNavigationVisible}>
         <MaxWidthLayout
           css={css`
             display: flex;

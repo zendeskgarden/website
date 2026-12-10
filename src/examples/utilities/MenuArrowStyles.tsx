@@ -29,13 +29,13 @@ type ARROW_POSITION =
 type MENU_POSITION = 'top' | 'right' | 'bottom' | 'left';
 
 const StyledMenu = styled.div<{
-  arrowPosition: ARROW_POSITION;
+  $arrowPosition: ARROW_POSITION;
 }>`
   width: 100px;
   height: 100px;
 
   ${p =>
-    arrowStyles(p.arrowPosition, {
+    arrowStyles(p.$arrowPosition, {
       animationModifier: '[data-garden-animate-arrow="true"]'
     })}
 
@@ -49,14 +49,14 @@ const StyledMenu = styled.div<{
 `;
 
 const StyledMenuWrapper = styled.div<{
-  menuPosition: MENU_POSITION;
-  isHidden?: boolean;
+  $menuPosition: MENU_POSITION;
+  $isHidden?: boolean;
 }>`
   ${p =>
-    menuStyles(p.menuPosition, {
+    menuStyles(p.$menuPosition, {
       zIndex: 1,
       theme: p.theme,
-      hidden: p.isHidden,
+      hidden: p.$isHidden,
       margin: p.theme.space.xs,
       animationModifier: '[data-garden-animate-menu="true"]'
     })};
@@ -148,13 +148,13 @@ const ButtonMenu = ({
         <ArrowIcon style={positions[position].iconStyle} />
       </IconButton>
       <StyledMenuWrapper
-        menuPosition={position.split('-')[0] as MENU_POSITION}
-        isHidden={isHidden}
+        $menuPosition={position.split('-')[0] as MENU_POSITION}
+        $isHidden={isHidden}
         data-garden-animate-menu={!isHidden}
         style={positions[position].menuStyle}
       >
         <StyledMenu
-          arrowPosition={positions[position].arrowPosition}
+          $arrowPosition={positions[position].arrowPosition}
           data-garden-animate-arrow={!isHidden}
         >
           <div />

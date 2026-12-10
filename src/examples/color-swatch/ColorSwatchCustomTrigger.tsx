@@ -57,11 +57,11 @@ const matrix = convertToMatrix(colors, 7);
 
 const PaletteIconButton = React.forwardRef(
   (
-    props: IPaletteIconButton & React.ComponentPropsWithoutRef<'button'>,
+    { iconColor, ...props }: IPaletteIconButton & React.ComponentPropsWithoutRef<'button'>,
     ref: React.Ref<HTMLButtonElement>
   ) => (
     <Tooltip content="Palette">
-      <IconButton aria-label="palette" ref={ref} style={{ color: props.iconColor }} {...props}>
+      <IconButton aria-label="palette" ref={ref} style={{ color: iconColor }} {...props}>
         <PaletteIcon />
       </IconButton>
     </Tooltip>

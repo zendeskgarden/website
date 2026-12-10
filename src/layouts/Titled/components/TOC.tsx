@@ -54,7 +54,7 @@ export const TOCBlock: React.FC<{ data: IHeading[] } & HTMLAttributes<HTMLDivEle
   </div>
 );
 
-const StyledAnchor = styled(Anchor)<{ isCurrent: boolean }>`
+const StyledAnchor = styled(Anchor)<{ $isCurrent: boolean }>`
   display: block;
   position: relative;
   transition: none;
@@ -65,7 +65,7 @@ const StyledAnchor = styled(Anchor)<{ isCurrent: boolean }>`
     position: absolute;
     left: 0;
     border-left: ${p =>
-      p.isCurrent &&
+      p.$isCurrent &&
       `${p.theme.borders.sm} ${getColor({ theme: p.theme, variable: 'border.emphasis' })}`};
     height: 100%;
     content: '';
@@ -165,7 +165,7 @@ export const TOC: React.FC<{ data: IHeading[] }> = ({ data }) => {
             <StyledAnchor
               isUnderlined={false}
               href={heading.url}
-              isCurrent={activeHeadingUrl === heading.url}
+              $isCurrent={activeHeadingUrl === heading.url}
               css={css`
                 padding-left: ${p => p.theme.space.base * 6}px;
               `}
@@ -179,7 +179,7 @@ export const TOC: React.FC<{ data: IHeading[] }> = ({ data }) => {
                     <StyledAnchor
                       isUnderlined={false}
                       href={subHeading.url}
-                      isCurrent={activeHeadingUrl === subHeading.url}
+                      $isCurrent={activeHeadingUrl === subHeading.url}
                       css={css`
                         padding-left: ${p => p.theme.space.base * 9}px;
                       `}
