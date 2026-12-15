@@ -5,20 +5,14 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import React, { useContext } from 'react';
+import React from 'react';
 import useResizeObserver from 'use-resize-observer';
-import styled, {
-  css,
-  DefaultTheme,
-  ThemeContext,
-  ThemeProps,
-  ThemeProvider
-} from 'styled-components';
+import styled, { css, DefaultTheme, ThemeProvider, useTheme } from 'styled-components';
 import { math } from 'polished';
-import { getColor, IGardenTheme } from '@zendeskgarden/react-theming';
+import { getColor } from '@zendeskgarden/react-theming';
 import { Pane, PaneProvider } from '@zendeskgarden/react-grid';
 
-const colorStyles = (component: 'flower' | 'leaf' | 'pot', { theme }: ThemeProps<DefaultTheme>) => {
+const colorStyles = (component: 'flower' | 'leaf' | 'pot', { theme }: { theme: DefaultTheme }) => {
   let retVal;
 
   if (component === 'flower') {
@@ -56,7 +50,7 @@ const colorStyles = (component: 'flower' | 'leaf' | 'pot', { theme }: ThemeProps
 
 const sizeStyles = (
   component: 'flower' | 'leaf' | 'plant' | 'pot',
-  { theme }: ThemeProps<DefaultTheme>
+  { theme }: { theme: DefaultTheme }
 ) => {
   let retVal;
 
@@ -192,7 +186,7 @@ const StyledPanes = styled.div`
 `;
 
 const FlowerPot = () => {
-  const theme = useContext(ThemeContext);
+  const theme = useTheme();
 
   return (
     <div style={{ textAlign: 'center', minWidth: theme.space.base * 50 }}>
@@ -210,10 +204,11 @@ const FlowerPot = () => {
 const Example = () => {
   const { ref, width = 1, height = 1 } = useResizeObserver();
 
-  const reverseTheme = (parentTheme: IGardenTheme): IGardenTheme => ({
+  const parentTheme = useTheme();
+  const reverseTheme: DefaultTheme = {
     ...parentTheme,
     colors: { ...parentTheme.colors, base: parentTheme.colors.base === 'light' ? 'dark' : 'light' }
-  });
+  };
 
   return (
     <div ref={ref}>

@@ -59,7 +59,7 @@ const packageJson = `
     "react-scripts": "latest",
     "react": "^18.x",
     "react-dom": "^18.x",
-    "styled-components": "^5.1.0",
+    "styled-components": "^6.x",
     "lodash.debounce": "latest",
     "react-dropzone": "latest",
     "react-window": "latest",

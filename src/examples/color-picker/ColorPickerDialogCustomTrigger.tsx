@@ -20,12 +20,12 @@ interface IPaletteIconButton {
 
 const PaletteIconButton = React.forwardRef(
   (
-    props: IPaletteIconButton & React.ComponentPropsWithoutRef<'button'>,
+    { iconColor, ...props }: IPaletteIconButton & React.ComponentPropsWithoutRef<'button'>,
     ref: React.Ref<HTMLButtonElement>
   ) => (
     <Tooltip content="Palette">
       <IconButton aria-label="palette" ref={ref} {...props}>
-        <PaletteIcon style={{ color: props.iconColor }} />
+        <PaletteIcon style={{ color: iconColor }} />
       </IconButton>
     </Tooltip>
   )

@@ -22,9 +22,9 @@ const StyledParagraph = styled(Paragraph)`
   margin-top: ${p => p.theme.space.xs};
 `;
 
-const StyledPane = styled(Pane)<{ isSecondary?: boolean }>`
+const StyledPane = styled(Pane)<{ $isSecondary?: boolean }>`
   background-color: ${p =>
-    p.isSecondary && getColor({ variable: 'background.subtle', theme: p.theme })};
+    p.$isSecondary && getColor({ variable: 'background.subtle', theme: p.theme })};
 `;
 
 const Example = () => {
@@ -60,7 +60,7 @@ const Example = () => {
                 </Pane.Content>
               </StyledDiv>
             </StyledPane>
-            <StyledPane isSecondary>
+            <StyledPane $isSecondary>
               <StyledDiv>
                 <Pane.Content>
                   <XL>Pane 2</XL>

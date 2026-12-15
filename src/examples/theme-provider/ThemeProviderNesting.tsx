@@ -5,8 +5,8 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import React, { useContext } from 'react';
-import styled, { css, DefaultTheme, ThemeContext, ThemeProps } from 'styled-components';
+import React from 'react';
+import styled, { css, DefaultTheme, useTheme } from 'styled-components';
 import { math } from 'polished';
 import { Grid } from '@zendeskgarden/react-grid';
 import {
@@ -17,7 +17,7 @@ import {
   mediaQuery
 } from '@zendeskgarden/react-theming';
 
-const colorStyles = (component: 'flower' | 'leaf' | 'pot', { theme }: ThemeProps<DefaultTheme>) => {
+const colorStyles = (component: 'flower' | 'leaf' | 'pot', { theme }: { theme: DefaultTheme }) => {
   let retVal;
 
   if (component === 'flower') {
@@ -55,7 +55,7 @@ const colorStyles = (component: 'flower' | 'leaf' | 'pot', { theme }: ThemeProps
 
 const sizeStyles = (
   component: 'flower' | 'leaf' | 'plant' | 'pot',
-  { theme }: ThemeProps<DefaultTheme>
+  { theme }: { theme: DefaultTheme }
 ) => {
   let retVal;
 
@@ -177,7 +177,7 @@ const StyledPot = styled.div`
 `;
 
 const FlowerPot = () => {
-  const theme = useContext(ThemeContext);
+  const theme = useTheme();
 
   return (
     <div css={{ textAlign: 'center', minWidth: theme.space.base * 50 }}>

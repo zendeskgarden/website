@@ -22,13 +22,13 @@ const StyledIconWrapper = styled.div`
   margin: 0 0 ${p => p.theme.space.lg};
 `;
 
-const StyledSvgWrapper = styled.div<{ isAnswerBot?: boolean }>`
+const StyledSvgWrapper = styled.div<{ $isAnswerBot?: boolean }>`
   display: flex;
   align-items: center;
   margin: 0 0 ${p => p.theme.space.sm};
-  fill: ${p => p.isAnswerBot && getColor({ theme: p.theme, hue: 'kale', shade: 900 })};
+  fill: ${p => p.$isAnswerBot && getColor({ theme: p.theme, hue: 'kale', shade: 900 })};
   color: ${p =>
-    p.isAnswerBot ? '#d6eef1' : getColor({ theme: p.theme, variable: 'foreground.subtle' })};
+    p.$isAnswerBot ? '#d6eef1' : getColor({ theme: p.theme, variable: 'foreground.subtle' })};
 `;
 
 const StyledCol = styled(Grid.Col).attrs({ forwardedAs: 'li' })`
@@ -64,7 +64,7 @@ const Icon = (edge: ISvgNodeProps) => {
     <StyledCol lg={3} md={4} xs={6}>
       <StyledIconWrapper>
         <StyledSvgWrapper
-          isAnswerBot={edge.node.name === 'answer-bot'}
+          $isAnswerBot={edge.node.name === 'answer-bot'}
           dangerouslySetInnerHTML={{ __html: edge.node.childGardenSvg.content }}
         />
         <Code size="small" title={edge.node.name}>

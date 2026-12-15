@@ -8,7 +8,7 @@
 import React, { PropsWithChildren, useState } from 'react';
 import styled, { css } from 'styled-components';
 import { getColor, mediaQuery } from '@zendeskgarden/react-theming';
-import { IconButton } from '@zendeskgarden/react-buttons';
+import { IconButton, IIconButtonProps } from '@zendeskgarden/react-buttons';
 import { ReactComponent as OverflowStroke } from '@zendeskgarden/svg-icons/src/16/overflow-vertical-stroke.svg';
 import { ReactComponent as CloseStroke } from '@zendeskgarden/svg-icons/src/16/x-stroke.svg';
 import MaxWidthLayout from 'layouts/MaxWidth';
@@ -21,7 +21,9 @@ export interface ISidebarSection {
   items?: ISidebarSection[];
 }
 
-const StyledMobileNavButton = styled(p => <IconButton isNeutral isPrimary {...p} />)`
+const StyledMobileNavButton = styled((p: IIconButtonProps) => (
+  <IconButton isNeutral isPrimary {...p} />
+))`
   display: none;
   position: fixed;
   right: ${p => p.theme.space.md};

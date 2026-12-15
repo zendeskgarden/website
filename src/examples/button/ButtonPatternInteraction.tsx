@@ -5,14 +5,14 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import React, { useContext, useEffect, useRef, useState } from 'react';
-import { ThemeContext } from 'styled-components';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTheme } from 'styled-components';
 import { Grid } from '@zendeskgarden/react-grid';
 import { Button } from '@zendeskgarden/react-buttons';
 import { Dots } from '@zendeskgarden/react-loaders';
 
 const ButtonPatternInteraction = () => {
-  const themeContext = useContext(ThemeContext);
+  const theme = useTheme();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -40,11 +40,7 @@ const ButtonPatternInteraction = () => {
     <Grid.Row>
       <Grid.Col textAlign="center">
         <Button isPrimary ref={buttonRef}>
-          {isLoading ? (
-            <Dots delayMS={0} aria-label="Save" size={themeContext.space.base * 5} />
-          ) : (
-            'Save'
-          )}
+          {isLoading ? <Dots delayMS={0} aria-label="Save" size={theme.space.base * 5} /> : 'Save'}
         </Button>
       </Grid.Col>
     </Grid.Row>

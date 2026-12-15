@@ -5,8 +5,8 @@
  * found at http://www.apache.org/licenses/LICENSE-2.0.
  */
 
-import React, { useContext } from 'react';
-import styled, { ThemeContext } from 'styled-components';
+import React from 'react';
+import styled, { useTheme } from 'styled-components';
 import { GatsbyImage, IGatsbyImageData } from 'gatsby-plugin-image';
 import { getColor } from '@zendeskgarden/react-theming';
 
@@ -23,7 +23,7 @@ interface IImageFigure {
 }
 
 export const ImageFigure: React.FC<IImageFigure> = props => {
-  const theme = useContext(ThemeContext);
+  const theme = useTheme();
 
   return (
     <figure>

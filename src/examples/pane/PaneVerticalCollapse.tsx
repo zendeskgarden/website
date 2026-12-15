@@ -22,9 +22,9 @@ const StyledPaneContent = styled(Pane.Content)`
   height: ${HEIGHT};
 `;
 
-const StyledPane = styled(Pane)<{ isSecondary?: boolean }>`
+const StyledPane = styled(Pane)<{ $isSecondary?: boolean }>`
   background-color: ${p =>
-    p.isSecondary && getColor({ variable: 'background.subtle', theme: p.theme })};
+    p.$isSecondary && getColor({ variable: 'background.subtle', theme: p.theme })};
   padding: ${p => p.theme.space.base * 6}px;
 `;
 
@@ -50,7 +50,7 @@ const Example = () => {
               gridTemplateColumns: getGridTemplateColumns()
             }}
           >
-            <StyledPane isSecondary>
+            <StyledPane $isSecondary>
               <StyledPaneContent>
                 <XL>Pane 1</XL>
                 <StyledParagraph>

@@ -8,14 +8,14 @@
 import React from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 import { GatsbyImage } from 'gatsby-plugin-image';
-import { css, ThemeProps } from 'styled-components';
+import { css, DefaultTheme } from 'styled-components';
 import { getColor, getLineHeight, mediaQuery } from '@zendeskgarden/react-theming';
 import { Grid } from '@zendeskgarden/react-grid';
 import { LG, XXXL } from '@zendeskgarden/react-typography';
 import MaxWidthLayout from 'layouts/MaxWidth';
 import { SearchInput } from 'layouts/Root/components/SearchInput';
 
-const headerStyling = (p: ThemeProps<any>) => {
+const headerStyling = (p: { theme: DefaultTheme }) => {
   const fontSize = `${p.theme.space.base * 12}px`;
 
   return css`

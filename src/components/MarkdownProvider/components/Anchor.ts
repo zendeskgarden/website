@@ -12,7 +12,7 @@ import { math } from 'polished';
 
 export const StyledAnchor = styled(Anchor).attrs(props => ({
   /* eslint-disable-next-line prefer-named-capture-group */
-  isExternal: props.href && !/^(#|\/(?!\/))/u.test(props.href)
+  isExternal: !!props.href && !/^(#|\/(?!\/))/u.test(props.href)
 }))`
   &.anchor.before {
     position: relative;

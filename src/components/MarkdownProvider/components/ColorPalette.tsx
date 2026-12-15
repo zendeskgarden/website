@@ -21,14 +21,14 @@ const StyledColorPalette = styled.div`
   margin-bottom: ${p => p.theme.space.xl};
 `;
 
-const StyledColorSwatch = styled.figure<{ color: string }>`
+const StyledColorSwatch = styled.figure<{ $color: string }>`
   display: flex;
   align-items: center;
-  background-color: ${p => p.color};
+  background-color: ${p => p.$color};
   padding: ${p => p.theme.space.sm};
   color: ${p =>
     readableColor(
-      p.color,
+      p.$color,
       getColor({ theme: p.theme, hue: 'neutralHue', shade: 900 }),
       getColor({ theme: p.theme, hue: 'white' }),
       false /* strict */
@@ -79,7 +79,7 @@ const Hue: React.FC<{ hue: string }> = ({ hue }) => {
 
         return (
           <li key={shade}>
-            <StyledColorSwatch color={color}>
+            <StyledColorSwatch $color={color}>
               <StyledColorTitle>{title}</StyledColorTitle>
               <StyledColorHex>{color}</StyledColorHex>
             </StyledColorSwatch>
