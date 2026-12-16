@@ -125,6 +125,9 @@
     "ordered-binary": "1.6.0",
     "cacache": {
       "tar": "7.5.22"
+    },
+    "execa@0.7.0": {
+      "cross-spawn": "6.0.10"
     }
   }
 }
