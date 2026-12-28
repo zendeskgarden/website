@@ -31,7 +31,7 @@
     "@types/react": "18.3.27",
     "@types/react-dom": "18.3.7",
     "@types/react-window": "1.8.8",
-    "@zendeskgarden/container-utilities": "2.0.5",
+    "@zendeskgarden/container-utilities": "3.0.0",
     "@zendeskgarden/css-bedrock": "10.0.1",
     "@zendeskgarden/eslint-config": "47.1.0",
     "@zendeskgarden/react-accordions": "9.16.1",
